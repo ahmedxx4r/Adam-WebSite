@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/auth/:path*", "destination": "https://adam-bot-saas-production.up.railway.app/auth/:path*" },
+    { "source": "/text/:path*", "destination": "https://adam-bot-saas-production.up.railway.app/text/:path*" },
+    { "source": "/voice/:path*", "destination": "https://adam-bot-saas-production.up.railway.app/voice/:path*" }
+  ]
+}
