@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>آدم | موظف ذكاء اصطناعي صوتي من Nexlova</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6F8;--surf:#FFFFFF;--ink:#13203A;--mute:#55627A;--line:#D9DFE8;--sig:#2D5BFF;--sigtx:#fff;--soon:#2FBF71;--soontx:#04200f;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1526;--surf:#15203A;--ink:#EAF0FB;--mute:#9AA9C4;--line:#26334F;--sig:#6D8BFF;--sigtx:#0D1526;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1526;--surf:#15203A;--ink:#EAF0FB;--mute:#9AA9C4;--line:#26334F;--sig:#6D8BFF;--sigtx:#0D1526;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 110px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 "IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+html[lang=en] body{line-height:1.65}
+h1,h2,h3,.logo,.btn,nav a,.lang{font-family:"Readex Pro","IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
+html[lang=ar] .en,html[lang=en] .ar{display:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.bar{max-width:1040px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:12px}
+.logo{font-weight:700;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{display:inline-flex;gap:2px;align-items:center;height:20px}
+.logo i s{width:3px;background:var(--sig);border-radius:2px;display:block}
+.by{font-size:13px;color:var(--mute);margin-inline-start:auto}
+.lang{border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:20px;padding:4px 14px;font-size:14px;cursor:pointer}
+nav{max-width:1040px;margin:auto;padding:0 20px 8px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{white-space:nowrap;text-decoration:none;padding:6px 14px;border-radius:20px;font-size:15px;color:var(--mute)}
+nav a.on{background:var(--ink);color:var(--bg)}
+main{max-width:1040px;margin:auto;padding:36px 20px 120px}
+.page{display:none}.page.on{display:block}
+h1{font-size:clamp(34px,7vw,60px);line-height:1.25;margin:0 0 16px;font-weight:700}
+h2{font-size:clamp(26px,4.5vw,38px);line-height:1.35;margin:0 0 14px;font-weight:600}
+h3{font-size:20px;margin:0 0 4px;font-weight:600}
+p{margin:0 0 14px;max-width:62ch}
+.lead{font-size:20px;color:var(--mute)}
+.badge{display:inline-block;background:var(--soon);color:var(--soontx);font:600 14px "Readex Pro",sans-serif;padding:3px 14px;border-radius:20px;margin-bottom:18px}
+.btn{display:inline-block;text-decoration:none;background:var(--sig);color:var(--sigtx);padding:12px 24px;border-radius:10px;font-weight:600;font-size:16px;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.wave{display:flex;align-items:center;gap:5px;height:110px;margin:34px 0 8px;direction:ltr}
+.wave s{flex:1;max-width:14px;min-width:3px;border-radius:8px;background:var(--sig);height:var(--h);transform-origin:center;animation:w 1.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes w{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.wave s{animation:none}html{scroll-behavior:auto}}
+.sec{margin-top:56px}
+.list{border-top:1px solid var(--line);margin:18px 0 0;padding:0;list-style:none}
+.list li{padding:14px 0;border-bottom:1px solid var(--line);max-width:70ch}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:20px}
+.three div{border-inline-start:3px solid var(--sig);padding-inline-start:16px}
+.note{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:28px;max-width:70ch}
+.note h3{margin-bottom:8px}.note ul{margin:0;padding-inline-start:20px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0 0}
+.steps li{counter-increment:s;display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line);max-width:70ch}
+.steps li::before{content:counter(s);flex:none;width:38px;height:38px;border-radius:50%;background:var(--sig);color:var(--sigtx);display:grid;place-items:center;font:600 18px "Readex Pro",sans-serif}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:22px}
+.plan{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:26px}
+.plan .pr{font:700 40px/1.2 "Readex Pro",sans-serif;margin:8px 0}
+.plan .pr small{font-size:16px;font-weight:400;color:var(--mute)}
+details{border-top:1px solid var(--line);padding:14px 0;max-width:70ch}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:600 18px "Readex Pro",sans-serif}
+details p{margin:10px 0 0;color:var(--mute)}
+form{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+input{flex:1 1 220px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surf);color:var(--ink);font:inherit;direction:ltr;text-align:start}
+footer{border-top:1px solid var(--line);padding:30px 20px calc(30px + 70px);max-width:1040px;margin:auto;color:var(--mute);font-size:15px;display:grid;gap:6px}
+footer a{color:var(--ink)}
+.wa{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;background:#1FA855;color:#fff;text-decoration:none;font:600 16px "Readex Pro",sans-serif;padding:13px 20px;border-radius:30px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center}
+.wa svg{width:22px;height:22px;fill:#fff}
+</style>
+</head>
+<body>
+<header>
+<div class="bar">
+<a class="logo" href="#home"><i aria-hidden="true"><s style="height:8px"></s><s style="height:18px"></s><s style="height:12px"></s><s style="height:20px"></s><s style="height:7px"></s></i><span class="ar">آدم</span><span class="en">Adam</span></a>
+<span class="by"><span class="ar">تحت إدارة Nexlova</span><span class="en">Managed by Nexlova</span></span>
+<button class="lang" id="lang" type="button" aria-label="Language"><span class="ar">English</span><span class="en">عربي</span></button>
+</div>
+<nav id="nav" aria-label="Pages">
+<a href="#home"><span class="ar">الرئيسية</span><span class="en">Home</span></a>
+<a href="#about"><span class="ar">آدم هو مين؟</span><span class="en">What is Adam?</span></a>
+<a href="#features"><span class="ar">بيعمل إيه؟</span><span class="en">What it does</span></a>
+<a href="#how"><span class="ar">إزاي بيشتغل؟</span><span class="en">How it works</span></a>
+<a href="#who"><span class="ar">لمين؟</span><span class="en">Who it's for</span></a>
+<a href="#pricing"><span class="ar">الأسعار</span><span class="en">Pricing</span></a>
+<a href="#faq"><span class="ar">أسئلة شائعة</span><span class="en">FAQ</span></a>
+<a href="#contact"><span class="ar">كلمنا</span><span class="en">Contact</span></a>
+</nav>
+</header>
+
+<main>
+<section class="page" id="home">
+<span class="badge"><span class="ar">شغّال دلوقتي</span><span class="en">Live now</span></span>
+<h1><span class="ar">آدم</span><span class="en">Adam</span></h1>
+<p class="lead"><span class="ar">موظف ذكاء اصطناعي صوتي بيسمع ويتكلم ويكتب، ويساعد شغلك في المحادثات والمهام اليومية بدل ما حد يعملها بإيده.</span><span class="en">A voice AI employee that listens, speaks and writes, helping your business with conversations and daily tasks so nobody has to do them by hand.</span></p>
+<div class="wave" id="wave" aria-hidden="true"></div>
+<div class="row">
+<a class="btn" href="https://wa.me/201036951601"><span class="ar">كلمنا على واتساب</span><span class="en">Chat with us on WhatsApp</span></a>
+<a class="btn ghost" href="#features"><span class="ar">بيعمل إيه؟</span><span class="en">See what it does</span></a>
+</div>
+<div class="sec">
+<h2><span class="ar">يسمع، يفهم، ويرد</span><span class="en">Listens, understands, replies</span></h2>
+<div class="three">
+<div><h3><span class="ar">يسمع</span><span class="en">Listens</span></h3><p><span class="ar">يفهم الرسالة الصوتية ويحوّلها لنص.</span><span class="en">Understands a voice message and turns it into text.</span></p></div>
+<div><h3><span class="ar">يرد</span><span class="en">Replies</span></h3><p><span class="ar">بصوت طبيعي أو بنص، والسياق واحد في الاتنين.</span><span class="en">With a natural voice or text, sharing one context across both.</span></p></div>
+<div><h3><span class="ar">يخطط</span><span class="en">Plans</span></h3><p><span class="ar">حجز، تذكير، مكالمة شغل، وجمع معلومات.</span><span class="en">Bookings, reminders, work calls and information gathering.</span></p></div>
+</div>
+</div>
+<div class="note">
+<h3><span class="ar">بصراحة</span><span class="en">To be upfront</span></h3>
+<p style="margin:0"><span class="ar">آدم شغّال دلوقتي: كلمه بصوتك أو اكتبله. حاليًا بيخطط للمهام بس مش بينفذها لوحده، والمكالمات الحقيقية لسه مش شغالة.</span><span class="en">Adam is live now: talk to him or type to him. For now he plans tasks but does not carry them out by himself, and real phone calls are not available yet.</span></p>
+</div>
+<div class="sec" id="demo">
+<h2><span class="ar">كلّم آدم دلوقتي</span><span class="en">Talk to Adam now</span></h2>
+<p><span class="ar">دوس على الزرار وتكلم، ودوس تاني عشان تبعت. آدم هيرد عليك بصوته. أو اكتبله تحت.</span><span class="en">Press the button and speak, press again to send. Adam answers with his voice. Or type below.</span></p>
+<div class="row"><button class="btn" id="talkBtn" type="button"><span class="ar">ابدأ كلام</span><span class="en">Start talking</span></button></div>
+<p id="talkStatus" style="color:var(--mute);margin:12px 0 0" aria-live="polite"></p>
+<audio id="talkAudio" controls hidden style="width:100%;max-width:520px;margin-top:10px"></audio>
+<div id="chatLog" style="margin-top:18px;display:grid;gap:10px;max-width:640px" aria-live="polite"></div>
+<form id="chatForm" autocomplete="off">
+<input id="chatIn" type="text" dir="auto" required placeholder="اكتب رسالتك / Type a message" aria-label="Message">
+<button class="btn" type="submit"><span class="ar">ابعت</span><span class="en">Send</span></button>
+</form>
+</div>
+</section>
+
+<section class="page" id="about">
+<h1><span class="ar">آدم هو مين؟</span><span class="en">What is Adam?</span></h1>
+<p class="lead"><span class="ar">آدم موظف ذكاء اصطناعي صوتي (Voice Agent) من Nexlova.</span><span class="en">Adam is a voice AI agent (Voice Agent) from Nexlova.</span></p>
+<p><span class="ar">بيتكلم ويسمع ويكتب، وبيساعد الشركات والمحلات في المحادثات والمهام اليومية. يعني الرسالة اللي كان لازم حد يقعد يرد عليها، أو الحجز اللي لازم يتتابع، آدم يمسكه معاك.</span><span class="en">It speaks, listens and writes, and helps companies and shops with conversations and daily tasks. The message someone had to sit and answer, or the booking that needs follow-up, Adam picks it up with you.</span></p>
+<p><span class="ar">الحالة دلوقتي: شغّال، والتطوير مستمر.</span><span class="en">Status today: live, and development continues.</span></p>
+<div class="row"><a class="btn ghost" href="#features"><span class="ar">شوف الوظايف</span><span class="en">See features</span></a></div>
+</section>
+
+<section class="page" id="features">
+<h1><span class="ar">بيعمل إيه؟</span><span class="en">What does it do?</span></h1>
+<ul class="list">
+<li><span class="ar">يسمع الرسالة الصوتية ويفهمها (تحويل الصوت لنص).</span><span class="en">Listens to a voice message and understands it (speech to text).</span></li>
+<li><span class="ar">يرد بصوت طبيعي (رد صوتي) أو بنص، والسياق بيفضل مشترك بين الصوت والكتابة في نفس المحادثة.</span><span class="en">Replies with a natural voice or with text, and the context stays shared between voice and writing in the same conversation.</span></li>
+<li><span class="ar">يرد برسائل صوتية على واتساب.</span><span class="en">Replies with voice messages on WhatsApp.</span></li>
+<li><span class="ar">يخطط المهام: حجز، مكالمة شغل، تذكير، وجمع معلومات.</span><span class="en">Plans tasks: bookings, work calls, reminders and information gathering.</span></li>
+<li><span class="ar">يفتكر تاريخ المحادثة لكل حساب، وكل حساب بياناته منفصلة وخاصة بيه.</span><span class="en">Remembers conversation history per account, and each account's data is separate and private.</span></li>
+<li><span class="ar">قبل أي إجراء بره (زي حجز أو اتصال) بيطلب تأكيد من صاحب الحساب.</span><span class="en">Before any outside action (like a booking or a call) it asks the account owner to confirm.</span></li>
+</ul>
+<div class="note">
+<h3><span class="ar">حدود لازم تعرفها</span><span class="en">Limits you should know</span></h3>
+<ul>
+<li><span class="ar">آدم شغّال، والتطوير مستمر.</span><span class="en">Adam is live, and development continues.</span></li>
+<li><span class="ar">حاليًا بيخطط للمهام بس، مش بينفذها لوحده.</span><span class="en">For now it only plans tasks; it doesn't carry them out by itself.</span></li>
+<li><span class="ar">المكالمات الحقيقية لسه مش شغالة.</span><span class="en">Real phone calls are not working yet.</span></li>
+<li><span class="ar">أي تكاليف خارجية (زي الصوت والذكاء الاصطناعي) بتتحسب لوحدها خارج سعر الاشتراك.</span><span class="en">Any external costs (such as voice and AI usage) are charged separately, outside the subscription price.</span></li>
+</ul>
+</div>
+</section>
+
+<section class="page" id="how">
+<h1><span class="ar">إزاي بيشتغل؟</span><span class="en">How does it work?</span></h1>
+<ol class="steps">
+<li><div><h3><span class="ar">يسمعك أو يقرأ رسالتك</span><span class="en">Hears you or reads your message</span></h3><p><span class="ar">ابعت رسالة صوتية أو اكتب، وآدم يستقبلها.</span><span class="en">Send a voice message or type, and Adam receives it.</span></p></div></li>
+<li><div><h3><span class="ar">يفهم ويخطط</span><span class="en">Understands and plans</span></h3><p><span class="ar">يفهم المطلوب ويرتب الخطوات، زي حجز أو تذكير أو جمع معلومات.</span><span class="en">Works out what's needed and lines up the steps, like a booking, a reminder or gathering information.</span></p></div></li>
+<li><div><h3><span class="ar">يطلب موافقتك وينفذ بعد التأكيد</span><span class="en">Asks your approval, then acts after confirmation</span></h3><p><span class="ar">مفيش إجراء بره بيحصل من غير ما صاحب الحساب يوافق.</span><span class="en">No outside action happens until the account owner approves.</span></p></div></li>
+</ol>
+<div class="note"><p style="margin:0"><span class="ar">تنبيه: دلوقتي آدم بيوصل لمرحلة التخطيط، والتنفيذ الكامل لسه تحت التطوير.</span><span class="en">Note: right now Adam reaches the planning stage; full execution is still in development.</span></p></div>
+</section>
+
+<section class="page" id="who">
+<h1><span class="ar">لمين؟</span><span class="en">Who is it for?</span></h1>
+<p class="lead"><span class="ar">لأي حد عايز حد يرد ويحجز ويتابع.</span><span class="en">For anyone who wants someone to reply, book and follow up.</span></p>
+<div class="three">
+<div><h3><span class="ar">الشركات</span><span class="en">Companies</span></h3><p><span class="ar">رسائل كتير ومتابعات كل يوم؟ آدم يشيل معاك جزء منها.</span><span class="en">Lots of messages and follow-ups every day? Adam takes part of the load.</span></p></div>
+<div><h3><span class="ar">المحلات</span><span class="en">Shops</span></h3><p><span class="ar">ردود على العملاء وحجوزات وتذكيرات من غير ما تسيب شغلك.</span><span class="en">Customer replies, bookings and reminders without leaving your work.</span></p></div>
+<div><h3><span class="ar">الفريلانسرز</span><span class="en">Freelancers</span></h3><p><span class="ar">حد يرد ويرتب مواعيدك وانت مشغول في الشغل نفسه.</span><span class="en">Someone to reply and organize your schedule while you focus on the work itself.</span></p></div>
+</div>
+</section>
+
+<section class="page" id="pricing">
+<h1><span class="ar">الأسعار</span><span class="en">Pricing</span></h1>
+<p class="lead"><span class="ar">دي أسعار آدم.</span><span class="en">These are Adam's prices.</span></p>
+<div class="plans">
+<div class="plan"><h3><span class="ar">اشتراك شهري</span><span class="en">Monthly subscription</span></h3><div class="pr">750 <small><span class="ar">جنيه / شهر</span><span class="en">EGP / month</span></small></div><p style="margin:0;color:var(--mute)"><span class="ar">استخدام آدم بالاشتراك.</span><span class="en">Use Adam on a subscription.</span></p></div>
+<div class="plan"><h3><span class="ar">شراء السورس كامل</span><span class="en">Buy the full source</span></h3><div class="pr">2,500 <small><span class="ar">جنيه</span><span class="en">EGP</span></small></div><p style="margin:0;color:var(--mute)"><span class="ar">رخصة استخدام للسورس كامل.</span><span class="en">A usage license for the complete source.</span></p></div>
+</div>
+<div class="note"><p style="margin:0"><span class="ar">التكاليف الخارجية (زي الصوت والذكاء الاصطناعي) منفصلة وبتتحسب خارج سعر الاشتراك أو الرخصة.</span><span class="en">External costs (such as voice and AI usage) are separate and charged outside the subscription or license price.</span></p></div>
+<div class="row"><a class="btn" href="https://wa.me/201036951601"><span class="ar">اسأل على واتساب</span><span class="en">Ask on WhatsApp</span></a></div>
+</section>
+
+<section class="page" id="faq">
+<h1><span class="ar">أسئلة شائعة</span><span class="en">FAQ</span></h1>
+<details><summary><span class="ar">هو شغّال؟</span><span class="en">Is it live?</span></summary><p><span class="ar">أيوه، كلّمه من الصفحة الرئيسية بصوتك أو اكتبله. لسه بيخطط للمهام بس ومش بينفذها، والمكالمات الحقيقية لسه مش شغالة.</span><span class="en">Yes, talk to him on the home page by voice or text. He still only plans tasks and does not carry them out, and real phone calls are not available yet.</span></p></details>
+<details><summary><span class="ar">بيتصل بالعملاء؟</span><span class="en">Does it call customers?</span></summary><p><span class="ar">لسه لأ. المكالمات الحقيقية مش شغالة دلوقتي، وآدم بيخطط للمهام بس.</span><span class="en">Not yet. Real calls aren't working now, and Adam only plans tasks.</span></p></details>
+<details><summary><span class="ar">بياناتي خاصة؟</span><span class="en">Is my data private?</span></summary><p><span class="ar">كل حساب بياناته وتاريخ محادثاته منفصلين وخاصين بيه.</span><span class="en">Each account's data and conversation history are separate and private to it.</span></p></details>
+<details><summary><span class="ar">بيتكلم مصري؟</span><span class="en">Does it speak Egyptian Arabic?</span></summary><p><span class="ar">الموقع ومحتواه مكتوبين بالمصري، وهدفنا إن آدم يخدم المستخدم العربي. جرّبه بنفسك من الصفحة الرئيسية.</span><span class="en">This site is written in Egyptian Arabic, and our aim is for Adam to serve Arabic-speaking users. Try him yourself on the home page.</span></p></details>
+<details><summary><span class="ar">ينفع أشتري السورس؟</span><span class="en">Can I buy the source?</span></summary><p><span class="ar">أيوه، في خيار شراء السورس كامل بـ 2,500 جنيه كرخصة استخدام. التكاليف الخارجية منفصلة.</span><span class="en">Yes, there is an option to buy the full source for 2,500 EGP as a usage license. External costs are separate.</span></p></details>
+<details><summary><span class="ar">الدفع إزاي؟</span><span class="en">How do I pay?</span></summary><p><span class="ar">كلمنا على واتساب وهنتفق معاك على الاشتراك أو الرخصة وطريقة الدفع.</span><span class="en">Message us on WhatsApp and we'll agree on the subscription or license and the payment method with you.</span></p></details>
+</section>
+
+<section class="page" id="contact">
+<h1><span class="ar">سيب رقمك أو كلمنا</span><span class="en">Leave your number or talk to us</span></h1>
+<p class="lead"><span class="ar">عايز تشتري أو تسأل؟ سيب رقمك وهنكلمك.</span><span class="en">Want to buy or ask? Leave your number and we'll get back to you.</span></p>
+<form id="f">
+<input id="ph" type="tel" inputmode="tel" required placeholder="01xxxxxxxxx" aria-label="Phone">
+<button class="btn" type="submit"><span class="ar">ابعت الرقم على واتساب</span><span class="en">Send number on WhatsApp</span></button>
+</form>
+<p style="margin-top:12px;color:var(--mute);font-size:15px"><span class="ar">الزرار بيفتح واتساب برسالة جاهزة فيها رقمك، وانت اللي بتبعتها.</span><span class="en">The button opens WhatsApp with a ready message containing your number, and you send it yourself.</span></p>
+<div class="row"><a class="btn ghost" href="https://wa.me/201036951601"><span class="ar">أو كلمنا مباشرة</span><span class="en">Or message us directly</span></a></div>
+</section>
+</main>
+
+<footer>
+<strong>Nexlova</strong>
+<span class="ar">آدم من Nexlova.</span><span class="en">Adam is by Nexlova.</span>
+<a href="https://nexlova.space">nexlova.space</a>
+<a href="https://wa.me/201036951601" dir="ltr" style="justify-self:start">WhatsApp: +20 103 695 1601</a>
+</footer>
+
+<a class="wa" href="https://wa.me/201036951601" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.6.1a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.2-.4.700-1.300.1-.2 0-.3 0-.5s-.6-1.400-.8-1.900-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 3 3 0 0 0-.9 2.200 5.200 5.200 0 0 0 1.100 2.800 11.900 11.900 0 0 0 4.600 4.100c1.700.7 2.400.8 3.200.7a2.800 2.800 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .2-1.300c-.1-.1-.3-.2-.6-.3z"/></svg><span class="ar">كلمنا على واتساب</span><span class="en">WhatsApp</span></a>
+
+<script>
+(function(){
+var pages=["home","about","features","how","who","pricing","faq","contact"];
+var w=document.getElementById("wave"),i,s;
+for(i=0;i<44;i++){s=document.createElement("s");s.style.setProperty("--h",(18+Math.abs(Math.sin(i*.55)*Math.cos(i*.21))*82)+"%");s.style.setProperty("--d",(i*-0.09).toFixed(2)+"s");w.appendChild(s)}
+function route(){
+var h=(location.hash||"#home").slice(1);if(pages.indexOf(h)<0)h="home";
+pages.forEach(function(p){document.getElementById(p).classList.toggle("on",p===h)});
+document.querySelectorAll("#nav a").forEach(function(a){var on=a.getAttribute("href")==="#"+h;a.classList.toggle("on",on);if(on)a.scrollIntoView({inline:"center",block:"nearest"})});
+window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+var L=document.documentElement;
+function setLang(l){L.lang=l;L.dir=l==="ar"?"rtl":"ltr";document.title=l==="ar"?"آدم | موظف ذكاء اصطناعي صوتي من Nexlova":"Adam | Voice AI employee by Nexlova";try{localStorage.setItem("adam-lang",l)}catch(e){}}
+try{var sv=localStorage.getItem("adam-lang");if(sv==="en")setLang("en")}catch(e){}
+document.getElementById("lang").addEventListener("click",function(){setLang(L.lang==="ar"?"en":"ar")});
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();
+var n=document.getElementById("ph").value.trim();
+var m=L.lang==="ar"?"عايز أعرف أكتر عن آدم. رقمي: "+n:"I'd like to know more about Adam. My number: "+n;
+window.open("https://wa.me/201036951601?text="+encodeURIComponent(m),"_blank")})
+})();
+
+(function(){
+var talk=document.getElementById("talkBtn"),st=document.getElementById("talkStatus"),au=document.getElementById("talkAudio"),log=document.getElementById("chatLog");
+var rec=null,chunks=[],stream=null,sid="";
+function ar(){return document.documentElement.lang==="ar"}
+function say(who,t){var d=document.createElement("div");d.style.cssText="padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surf)";d.dir="auto";var b=document.createElement("strong");b.textContent=who+": ";d.appendChild(b);d.appendChild(document.createTextNode(t));log.appendChild(d)}
+async function token(){
+var t=sessionStorage.getItem("adam_token");if(t)return t;
+var em=localStorage.getItem("adam_web_email"),pw=localStorage.getItem("adam_web_pw");
+function rnd(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),function(b){return b.toString(16).padStart(2,"0")}).join("")}
+if(!em){em="web-"+rnd().slice(0,10)+"@adam.local";pw=rnd();localStorage.setItem("adam_web_email",em);localStorage.setItem("adam_web_pw",pw)}
+for(var a of ["login","register"]){var r=await fetch("/auth/"+a,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,password:pw})});if(r.ok){var d=await r.json();sessionStorage.setItem("adam_token",d.access_token);return d.access_token}}
+throw new Error(ar()?"مقدرتش أسجل دخول":"Could not sign in")}
+function lbl(k){var m={start:["ابدأ كلام","Start talking"],stop:["وقّف وابعت","Stop and send"],think:["آدم بيفكر…","Adam is thinking…"],listen:["بسمعك…","Listening…"],done:["تمام. دوس تاني وكمل كلام.","Done. Press again to keep talking."]};return m[k][ar()?0:1]}
+async function start(){
+try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){st.textContent=(ar()?"الميكروفون مقفول: ":"Microphone blocked: ")+e.message;return}
+chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};rec.onstop=send;rec.start();talk.textContent=lbl("stop");st.textContent=lbl("listen")}
+async function send(){
+stream.getTracks().forEach(function(t){t.stop()});
+var type=(rec.mimeType||"audio/webm").split(";")[0];var ext=type.indexOf("mp4")>=0?"m4a":type.indexOf("ogg")>=0?"ogg":"webm";
+var blob=new Blob(chunks,{type:type});talk.disabled=true;talk.textContent=lbl("think");st.textContent="";
+try{var tk=await token();var f=new FormData();f.append("audio",blob,"voice."+ext);if(sid)f.append("session_id",sid);
+var r=await fetch("/voice/chat",{method:"POST",headers:{Authorization:"Bearer "+tk},body:f});
+if(!r.ok){var m="Request failed";try{m=(await r.json()).detail||m}catch(_){}throw new Error(m)}
+sid=r.headers.get("X-Adam-Session-ID")||sid;
+say(ar()?"أنت":"You",decodeURIComponent(r.headers.get("X-Adam-Transcript")||""));say(ar()?"آدم":"Adam",decodeURIComponent(r.headers.get("X-Adam-Reply")||""));
+var b=await r.blob();au.src=URL.createObjectURL(b);au.hidden=false;au.play().catch(function(){});st.textContent=lbl("done")}
+catch(e){st.textContent=(ar()?"خطأ: ":"Error: ")+e.message}
+finally{talk.disabled=false;talk.textContent=lbl("start");rec=null}}
+talk.addEventListener("click",function(){if(rec&&rec.state==="recording")rec.stop();else start()});
+document.getElementById("chatForm").addEventListener("submit",async function(e){e.preventDefault();var inp=document.getElementById("chatIn"),msg=inp.value.trim();if(!msg)return;inp.value="";say(ar()?"أنت":"You",msg);
+try{var tk=await token();var body={message:msg};if(sid)body.session_id=sid;
+var r=await fetch("/text/chat",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tk},body:JSON.stringify(body)});
+var d=await r.json();if(!r.ok)throw new Error(d.detail||"Request failed");sid=d.session_id||sid;say(ar()?"آدم":"Adam",d.reply)}
+catch(err){st.textContent=(ar()?"خطأ: ":"Error: ")+err.message}})
+})();
+</script>
+</body>
+</html>
